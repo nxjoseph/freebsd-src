@@ -135,18 +135,6 @@ try_boot(const boot_module_t *mod, dev_info_t *dev, void *loaderbuf, size_t load
 	loaded_image->LoadOptionsSize = cmdsize;
 	loaded_image->LoadOptions = cmd;
 
-	DPRINTF("Starting '%s' in 5 seconds...", PATH_LOADER_EFI);
-	DSTALL(1000000);
-	DPRINTF(".");
-	DSTALL(1000000);
-	DPRINTF(".");
-	DSTALL(1000000);
-	DPRINTF(".");
-	DSTALL(1000000);
-	DPRINTF(".");
-	DSTALL(1000000);
-	DPRINTF(".\n");
-
 	if ((status = BS->StartImage(loaderhandle, NULL, NULL)) !=
 	    EFI_SUCCESS) {
 		printf("Failed to start image provided by %s (%lu)\n",
